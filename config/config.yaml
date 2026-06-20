@@ -1,7 +1,26 @@
 watchlist:
   - "^GSPC"
   - MSFT
+  - AAPL
   - NVDA
+  - AMZN
+  - GOOGL
+  - GOOG
+  - META
+  - BRK-B
+  - LLY
+  - TSLA
+  - AVGO
+  - JPM
+  - V
+  - UNH
+  - WMT
+  - XOM
+  - MA
+  - JNJ
+  - PG
+  - HD
+  - ORCL
 
 # Keywords used for news article matching (tickers like ^GSPC won't appear verbatim in headlines)
 news_aliases:
