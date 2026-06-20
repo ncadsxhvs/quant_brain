@@ -1,0 +1,29 @@
+watchlist:
+  - "^GSPC"
+  - MSFT
+
+# Keywords used for news article matching (tickers like ^GSPC won't appear verbatim in headlines)
+news_aliases:
+  "^GSPC":
+    - "S&P 500"
+    - "S&P500"
+    - "SPX"
+    - "S&P"
+
+schedule:
+  daily_time: "07:00"
+  timezone: "America/New_York"
+  weekdays_only: true
+
+ingestion:
+  max_news_per_day: 50
+  filing_types:
+    - 8-K
+    - 10-K
+    - 10-Q
+  news_lookback_days: 1
+  filing_lookback_days: 7
+
+wiki:
+  max_batch_size: 10
+  model: "claude-sonnet-4-6"

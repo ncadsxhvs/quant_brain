@@ -1,0 +1,22 @@
+rss_feeds:
+  - name: "Reuters Business"
+    url: "https://feeds.reuters.com/reuters/businessNews"
+  - name: "Reuters Finance"
+    url: "https://feeds.reuters.com/reuters/financialsNews"
+  - name: "MarketWatch Top Stories"
+    url: "https://feeds.marketwatch.com/marketwatch/topstories/"
+  - name: "MarketWatch Market Pulse"
+    url: "https://feeds.marketwatch.com/marketwatch/marketpulse/"
+  - name: "Yahoo Finance"
+    url: "https://finance.yahoo.com/news/rssindex"
+  - name: "Seeking Alpha Market News"
+    url: "https://seekingalpha.com/market_currents.xml"
+  - name: "CNBC Top News"
+    url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+  - name: "WSJ Markets"
+    url: "https://feeds.content.dowjones.io/public/rss/mw_marketsrss"
+
+# CIK numbers for SEC EDGAR — add more from https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany
+# ^GSPC is an index and has no SEC filings, so it is intentionally omitted.
+cik_map:
+  MSFT: "0000789019"
