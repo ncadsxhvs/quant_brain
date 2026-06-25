@@ -25,5 +25,5 @@ echo "=== $(date '+%Y-%m-%d %H:%M:%S') starting ===" >> "$LOG_FILE"
 
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') done ===" >> "$LOG_FILE"
 
-# Keep only last 30 log files
-find "$LOG_DIR" -name "ingest-*.log" -type f | sort | head -n -30 | xargs rm -f 2>/dev/null || true
+# Keep only last 30 log files (BSD-compatible: list newest-first, drop top 30)
+ls -1t "$LOG_DIR"/ingest-*.log 2>/dev/null | tail -n +31 | xargs rm -f 2>/dev/null || true

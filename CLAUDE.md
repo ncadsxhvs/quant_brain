@@ -18,11 +18,32 @@ wiki/
 └── concepts/         — Investment concepts (dcf.md, pe_ratio.md, etc.)
 
 raw/
+├── ohlcv/TICKER.json — Daily OHLCV bars, one file per ticker (append-only; merged on every fetch)
+├── earnings_history/TICKER.json — Past EPS actuals vs estimates per ticker
+├── earnings/YYYY-MM-DD/ — Per-ticker fundamentals snapshots from yfinance (immutable)
+├── calendar/         — Forward-looking earnings calendar JSON files (immutable)
 ├── news/YYYY-MM-DD/  — News articles as markdown (immutable, do not modify)
-├── earnings/YYYY-MM-DD/ — Market data snapshots per ticker (immutable)
 ├── filings/TICKER/   — SEC filings as markdown (immutable)
-└── calendar/         — Earnings calendar JSON files (immutable)
+├── options/          — Option chain snapshots (one-off / on-demand)
+└── portfolios/       — Portfolio snapshots (one-off / on-demand)
 ```
+
+### raw/ohlcv schema
+
+```json
+{
+  "ticker": "NVDA",
+  "source": "yfinance",
+  "interval": "day",
+  "bars": [
+    {"date": "2024-01-02", "open": 49.16, "high": 49.21, "low": 47.51, "close": 48.08, "volume": 411254000}
+  ]
+}
+```
+
+Every backfill or daily fetch merges into the existing file: it reads what's
+there, computes `last_known_date`, fetches only `[last_known + 1, end]`, and
+writes the union (deduplicated by date). Re-running with the same range is a no-op.
 
 ## Wiki-Link Convention
 
@@ -142,6 +163,69 @@ updated: YYYY-MM-DD
 ## Related Pages
 - [[relevant-ticker]], [[related-concept]]
 ```
+
+---
+
+## Daily Operations (crontabs)
+
+Production scheduling is done by **OS-level cron** (not the in-process APScheduler at
+`ingestion/scheduler.py`, which is kept for dev convenience only).
+
+Three weekday jobs, all in `America/New_York`:
+
+| Time | Script | Purpose |
+|---|---|---|
+| 07:00 | `scripts/run_ingest.sh` | yfinance market data, EDGAR filings, RSS news, earnings calendar |
+| 07:15 | `scripts/run_notify.sh` | Event notifier → `wiki/alerts/YYYY-MM-DD.md` + optional email |
+| 07:30 | `scripts/fetch_robinhood_news.sh` | Robinhood news via headless `claude --print` + `robinhood-trading` MCP |
+
+Install or refresh the crontab with: `scripts/install_crontab.sh` (idempotent —
+re-running replaces the prior `# quant_brain — start/end` block).
+
+**macOS Full Disk Access caveat**: on Sonoma+, `/usr/sbin/cron` needs FDA to write
+under `~/git/...`. Grant via System Settings → Privacy & Security → Full Disk Access.
+Without it, jobs run but file writes silently fail.
+
+### Adding a new ticker
+
+`python scripts/add_ticker.py TICKER [--alias "Name"] [--backfill-start YYYY-MM-DD]`
+
+Idempotent: updates `config/config.yaml` (watchlist + news_aliases), fetches
+historical prices, filings, earnings history, today's snapshot, files the wiki
+entity page via `agent/wiki_ingest.py`, and appends a `wiki/log.md` entry. Re-running
+on an already-tracked ticker is safe.
+
+### Alerts directory (`wiki/alerts/`)
+
+One markdown file per day. Schema:
+
+```markdown
+---
+date: YYYY-MM-DD
+events: N
+---
+
+# Alerts — YYYY-MM-DD
+
+## Next 7 days
+### Earnings (watchlist)
+### Triple witching
+### NYSE holiday / early close
+
+## Next 14 days — FOMC
+```
+
+Sources:
+- **FOMC** — hand-curated `config/fomc_dates.yaml`. **Annual maintenance**: in early Q1
+  each year the Fed publishes the next year's tentative schedule; add it. `notify_dates.py`
+  warns when the last entry is within 30 days of today.
+- **Triple/quad witching** — computed (3rd Friday of Mar/Jun/Sep/Dec).
+- **NYSE holidays + early closes** — `pandas_market_calendars` (NYSE schedule).
+- **Watchlist earnings** — read from the latest `raw/calendar/*_earnings.json` (produced
+  by the 07:00 ingest), filtered to next 7 days.
+
+Email digest (optional): set `SMTP_HOST/PORT/USER/PASS/TO` in `.env`. Sent only when
+≥1 event is in the next 7 days. For Gmail, generate an App Password (2FA required).
 
 ---
 
