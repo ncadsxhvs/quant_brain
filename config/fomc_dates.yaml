@@ -1,0 +1,30 @@
+# FOMC meeting schedule.
+# Source: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+#
+# Each entry is a 2-day meeting. `presser` is the second day (decision + press conference at 2:00/2:30 PM ET).
+# SEP (Summary of Economic Projections) is released at Mar/Jun/Sep/Dec meetings.
+#
+# Annual maintenance: in early Q1, the FOMC publishes the *next* year's
+# tentative schedule. Update this file then. notify_dates.py warns when the
+# latest entry is < 30 days from today.
+
+meetings:
+  # 2026 — confirmed
+  - { start: 2026-01-27, presser: 2026-01-28, sep: false }
+  - { start: 2026-03-17, presser: 2026-03-18, sep: true  }
+  - { start: 2026-04-28, presser: 2026-04-29, sep: false }
+  - { start: 2026-06-16, presser: 2026-06-17, sep: true  }
+  - { start: 2026-07-28, presser: 2026-07-29, sep: false }
+  - { start: 2026-09-15, presser: 2026-09-16, sep: true  }
+  - { start: 2026-10-27, presser: 2026-10-28, sep: false }
+  - { start: 2026-12-08, presser: 2026-12-09, sep: true  }
+
+  # 2027 — tentative (per Fed Sep-2025 release)
+  - { start: 2027-01-26, presser: 2027-01-27, sep: false }
+  - { start: 2027-03-16, presser: 2027-03-17, sep: true  }
+  - { start: 2027-04-27, presser: 2027-04-28, sep: false }
+  - { start: 2027-06-08, presser: 2027-06-09, sep: true  }
+  - { start: 2027-07-27, presser: 2027-07-28, sep: false }
+  - { start: 2027-09-14, presser: 2027-09-15, sep: true  }
+  - { start: 2027-10-26, presser: 2027-10-27, sep: false }
+  - { start: 2027-12-07, presser: 2027-12-08, sep: true  }

@@ -1,22 +1,49 @@
 rss_feeds:
-  - name: "Reuters Business"
-    url: "https://feeds.reuters.com/reuters/businessNews"
-  - name: "Reuters Finance"
-    url: "https://feeds.reuters.com/reuters/financialsNews"
-  - name: "MarketWatch Top Stories"
-    url: "https://feeds.marketwatch.com/marketwatch/topstories/"
-  - name: "MarketWatch Market Pulse"
-    url: "https://feeds.marketwatch.com/marketwatch/marketpulse/"
-  - name: "Yahoo Finance"
-    url: "https://finance.yahoo.com/news/rssindex"
-  - name: "Seeking Alpha Market News"
-    url: "https://seekingalpha.com/market_currents.xml"
-  - name: "CNBC Top News"
-    url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"
-  - name: "WSJ Markets"
-    url: "https://feeds.content.dowjones.io/public/rss/mw_marketsrss"
+- name: "Reuters Business"
+  url: "https://feeds.reuters.com/reuters/businessNews"
+- name: "Reuters Finance"
+  url: "https://feeds.reuters.com/reuters/financialsNews"
+- name: "MarketWatch Top Stories"
+  url: "https://feeds.marketwatch.com/marketwatch/topstories/"
+- name: "MarketWatch Market Pulse"
+  url: "https://feeds.marketwatch.com/marketwatch/marketpulse/"
+- name: "Yahoo Finance"
+  url: "https://finance.yahoo.com/news/rssindex"
+- name: "Seeking Alpha Market News"
+  url: "https://seekingalpha.com/market_currents.xml"
+- name: "CNBC Top News"
+  url: "https://www.cnbc.com/id/100003114/device/rss/rss.html"
+- name: "WSJ Markets"
+  url: "https://feeds.content.dowjones.io/public/rss/mw_marketsrss"
 
 # CIK numbers for SEC EDGAR — add more from https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany
 # ^GSPC is an index and has no SEC filings, so it is intentionally omitted.
 cik_map:
   MSFT: "0000789019"
+  NVDA: '0001045810'
+  AAPL: '0000320193'
+  ACHR: '0001824502'
+  AMD: '0000002488'
+  AMZN: '0001018724'
+  ARM: '0001973239'
+  ASML: '0000937966'
+  AVGO: '0001730168'
+  AXTI: '0001051627'
+  DIS: '0001744489'
+  GOOGL: '0001652044'
+  LLY: '0000059478'
+  META: '0001326801'
+  MRVL: '0001835632'
+  MSTR: '0001050446'
+  NFLX: '0001065280'
+  NNE: '0001923891'
+  PDD: '0001737806'
+  PLTR: '0001321655'
+  QCOM: '0000804328'
+  SHOP: '0001594805'
+  SNDK: '0002023554'
+  SNOW: '0001640147'
+  TSLA: '0001318605'
+  TSM: '0001046179'
+  USAR: '0001970622'
+  XYZ: '0001512673'

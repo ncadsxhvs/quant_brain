@@ -11,7 +11,7 @@ from rich.console import Console
 console = Console()
 ROOT = Path(__file__).parent.parent
 RAW_CALENDAR = ROOT / "raw" / "calendar"
-RAW_BACKFILL = ROOT / "raw" / "backfill"
+RAW_EARNINGS_HIST = ROOT / "raw" / "earnings_history"
 
 
 def load_watchlist() -> list[str]:
@@ -68,8 +68,8 @@ def _fetch_calendar(ticker: str) -> dict:
     return result
 
 
-def fetch(dry_run: bool = False) -> list[Path]:
-    watchlist = load_watchlist()
+def fetch(dry_run: bool = False, tickers: list[str] | None = None) -> list[Path]:
+    watchlist = tickers if tickers is not None else load_watchlist()
     today = date.today().isoformat()
     events: list[dict] = []
 
@@ -96,22 +96,27 @@ def fetch(dry_run: bool = False) -> list[Path]:
     return [filepath] if events else []
 
 
-def fetch_historical(start_date: str, end_date: str, dry_run: bool = False) -> list[Path]:
+def fetch_historical(
+    start_date: str,
+    end_date: str,
+    dry_run: bool = False,
+    tickers: list[str] | None = None,
+) -> list[Path]:
     """Fetch past earnings results (actual vs estimate EPS) for stock tickers.
 
     Uses yf.Ticker.earnings_dates which returns a DataFrame of historical and
     upcoming earnings dates. Filters to the requested date range and saves
     one file per ticker to raw/backfill/.
     """
-    watchlist = load_watchlist()
-    RAW_BACKFILL.mkdir(parents=True, exist_ok=True)
+    watchlist = tickers if tickers is not None else load_watchlist()
+    RAW_EARNINGS_HIST.mkdir(parents=True, exist_ok=True)
     saved: list[Path] = []
 
     for ticker in watchlist:
         if ticker.startswith("^"):
             continue  # Indices have no earnings
 
-        filepath = RAW_BACKFILL / f"{ticker}_earnings_history.json"
+        filepath = RAW_EARNINGS_HIST / f"{ticker}.json"
         if filepath.exists():
             console.print(f"  [dim]{ticker} earnings history already exists — skipping[/dim]")
             saved.append(filepath)

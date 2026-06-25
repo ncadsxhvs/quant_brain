@@ -31,11 +31,16 @@ def _section(title: str):
 @click.option("--end", default=None, help="End date in YYYY-MM-DD (default: today)")
 @click.option("--dry-run", is_flag=True, help="Fetch data but do not write files or update wiki.")
 @click.option("--skip-wiki", is_flag=True, help="Write raw files but skip wiki ingestion.")
-def main(start: str, end: str | None, dry_run: bool, skip_wiki: bool):
+@click.option("--tickers", default=None,
+              help="Comma-separated tickers to backfill (overrides config.yaml watchlist for this run).")
+def main(start: str, end: str | None, dry_run: bool, skip_wiki: bool, tickers: str | None):
     end = end or date.today().isoformat()
+    ticker_list = [t.strip().upper() for t in tickers.split(",")] if tickers else None
 
     console.print(Rule("[bold green]quant_brain backfill[/bold green]"))
     console.print(f"  Range: [cyan]{start}[/cyan] → [cyan]{end}[/cyan]")
+    if ticker_list:
+        console.print(f"  Tickers: [cyan]{','.join(ticker_list)}[/cyan] (config.yaml watchlist ignored)")
     if dry_run:
         console.print("  [yellow]Dry run — no files will be written[/yellow]")
     console.print()
@@ -45,7 +50,7 @@ def main(start: str, end: str | None, dry_run: bool, skip_wiki: bool):
     # --- Market data: daily OHLCV price history ---
     _section("Market Data (price history)")
     try:
-        files = market_data.fetch_historical(start, end, dry_run=dry_run)
+        files = market_data.fetch_historical(start, end, dry_run=dry_run, tickers=ticker_list)
         console.print(f"  {len(files)} price history file(s)")
         all_files.extend(files)
     except Exception as e:
@@ -54,7 +59,7 @@ def main(start: str, end: str | None, dry_run: bool, skip_wiki: bool):
     # --- SEC filings: all filings in date range ---
     _section("SEC Filings")
     try:
-        files = sec_filings.fetch_range(start, end, dry_run=dry_run)
+        files = sec_filings.fetch_range(start, end, dry_run=dry_run, tickers=ticker_list)
         console.print(f"  {len(files)} filing(s) saved")
         all_files.extend(files)
     except Exception as e:
@@ -63,7 +68,7 @@ def main(start: str, end: str | None, dry_run: bool, skip_wiki: bool):
     # --- Earnings history: past earnings dates + EPS actuals ---
     _section("Earnings History")
     try:
-        files = earnings_calendar.fetch_historical(start, end, dry_run=dry_run)
+        files = earnings_calendar.fetch_historical(start, end, dry_run=dry_run, tickers=ticker_list)
         console.print(f"  {len(files)} earnings history file(s)")
         all_files.extend(files)
     except Exception as e:

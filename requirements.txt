@@ -9,3 +9,5 @@ rich>=13.7.0
 click>=8.1.0
 python-dotenv>=1.0.0
 lxml>=5.0.0
+ruamel.yaml>=0.18
+pandas_market_calendars>=4.0

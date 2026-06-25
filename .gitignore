@@ -12,3 +12,4 @@ venv/
 # Generated data — re-created by ingestion scripts
 raw/
 logs/
+out/

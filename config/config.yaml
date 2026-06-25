@@ -1,6 +1,7 @@
 watchlist:
   - "^GSPC"
   - MSFT
+  - NVDA
 
 # Keywords used for news article matching (tickers like ^GSPC won't appear verbatim in headlines)
 news_aliases:

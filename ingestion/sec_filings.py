@@ -102,8 +102,10 @@ def _save_filings(
     return saved
 
 
-def fetch(dry_run: bool = False) -> list[Path]:
+def fetch(dry_run: bool = False, tickers: list[str] | None = None) -> list[Path]:
     watchlist, cik_map, filing_types = load_config()
+    if tickers is not None:
+        watchlist = tickers
     start_date = (date.today() - timedelta(days=7)).isoformat()
     end_date = date.today().isoformat()
     saved: list[Path] = []
@@ -118,9 +120,16 @@ def fetch(dry_run: bool = False) -> list[Path]:
     return saved
 
 
-def fetch_range(start_date: str, end_date: str, dry_run: bool = False) -> list[Path]:
+def fetch_range(
+    start_date: str,
+    end_date: str,
+    dry_run: bool = False,
+    tickers: list[str] | None = None,
+) -> list[Path]:
     """Fetch all filings for the watchlist within an arbitrary date range."""
     watchlist, cik_map, filing_types = load_config()
+    if tickers is not None:
+        watchlist = tickers
     saved: list[Path] = []
 
     for ticker in watchlist:
